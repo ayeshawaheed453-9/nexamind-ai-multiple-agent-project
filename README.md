@@ -72,6 +72,8 @@ NexaMind-AI/
 │
 ├── api/
 │   └── chat.js
+├── assets/
+│   └── chat-polish.css
 ├── index.html
 └── README.md
 ```
