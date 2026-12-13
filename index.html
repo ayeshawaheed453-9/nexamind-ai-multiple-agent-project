@@ -21,6 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/chat-polish.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -1655,10 +1657,16 @@
       { id: 'about', label: 'About', icon: 'info' }
     ];
 
-    const CHAT_RESPONSE_STYLE = "- Write in clear, natural, fluent language and answer the exact question accurately.\n- Do not use decorative symbols, emojis, arrows, checkmarks, Unicode bullets, ornamental dividers, or decorative characters anywhere in the answer.\n- Do not use Markdown headings, bold styling, or bullet lists by default. Use short plain paragraphs and ordinary punctuation.\n- Do not add a canned introduction, repeated conclusion, agent name, routing details, or unnecessary follow-up suggestions.\n- Use only the notation essential to the task. Preserve necessary mathematical notation in mathematics and valid syntax in code; never remove notation if doing so would make the answer incorrect.
-- For equations, use valid LaTeX delimiters: \\(...\\) for inline mathematics and \\[...\\] for standalone equations. The chat interface renders these as formatted mathematics. Never use dollar-sign math delimiters. Keep explanatory prose outside math delimiters. Use numbered steps only when they genuinely help.
+    const CHAT_RESPONSE_STYLE = [
+      'Write in clear, natural, fluent language and answer the exact question accurately.',
+      'Do not use decorative symbols, emojis, arrows, checkmarks, or ornamental dividers.',
+      'Use ordinary paragraphs by default. Use headings or lists only when they improve clarity.',
+      'Do not add canned introductions, repeated conclusions, agent names, or routing details.',
+      'Preserve necessary mathematical notation and valid code syntax.',
+      'For mathematics, use \\( ... \\) for inline expressions and \\[ ... \\] for display equations. Never use dollar-sign math delimiters. Keep explanatory prose outside math delimiters.'
+    ].join('\\n');
 
-const SPECIALIST_AGENTS = {
+    const SPECIALIST_AGENTS = {
       research: {
         id: 'research',
         name: 'Research Agent',
